@@ -1,128 +1,299 @@
+/* --------------------------------
+   1. Global styles
+-------------------------------- */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --background: #f8fafc;
 }
 
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text);
 }
+
+/* --------------------------------
+   2. Navigation
+-------------------------------- */
 
 nav {
-    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface);
 }
 
-.card {
-    padding: 0.75rem 0.75rem;
-    margin: 2rem;
-    border: 0.5px solid lightblue;
-    border-radius: 12px;
-    box-shadow: 2px 2px 4px lightblue;
+nav h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
+
+/* --------------------------------
+   3. Main layout
+-------------------------------- */
+
+main {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* --------------------------------
+   4. Common card styles
+-------------------------------- */
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    margin: 1.5rem 0;
+}
+
+/* --------------------------------
+   5. Search section
+-------------------------------- */
 
 .search-card {
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
+    padding: 0.75rem;
 }
 
 .search-bar {
     flex: 1;
     min-width: 0;
-    font-size: large;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: transparent;
     border: none;
     outline: none;
 }
 
+.search-bar::placeholder {
+    color: #94a3b8;
+}
+
 .search-btn {
-    padding: 0.5rem 1rem;
-    background-color: lightblue;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary);
     border: none;
-    border-radius: 5px;
-    color: rgb(0, 0, 0);
-    transition: 0.2s;
+    border-radius: 10px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 .search-btn:hover {
-    opacity: 0.75;
+    background-color: #1d4ed8;
 }
 
 .search-btn:active {
-    opacity: 0.85;
+    transform: scale(0.97);
 }
 
-main {
-    flex-grow: 1;
+.search-btn:focus-visible,
+.search-bar:focus-visible {
+
+    outline-offset: 3px;
 }
 
-/* City card */
+/* --------------------------------
+   6. City information
+-------------------------------- */
 
 .city-card {
     padding: 2rem;
 }
 
 .city-details {
-    margin: 0 0 2rem 0;
+    margin-bottom: 2rem;
 }
 
-.city-name,
-.icon {
-    font-size: 3rem;
+.city-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
     margin-bottom: 0.5rem;
 }
 
 .date-time,
 .brief {
-    color: gray;
-    font-size: 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
 }
+
+/* --------------------------------
+   7. Weather overview
+-------------------------------- */
 
 .overview {
     display: flex;
+    align-items: center;
     gap: 2rem;
+    padding: 1rem 0 2rem;
+}
+
+.icon {
+    font-size: 3.5rem;
 }
 
 .temp {
     font-size: 4rem;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: -2px;
 }
 
-/* other var */
+/* --------------------------------
+   8. Additional weather information
+-------------------------------- */
 
 .other-var {
-    display: flex;
-    justify-content: space-evenly;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    margin: 2rem 0;
+    margin-top: 1rem;
 }
 
 .info-card {
-    border-radius: 0.5rem;
-    background-color: rgb(222, 222, 222);
-    flex-grow: 1;
-    padding: 1rem;
+    padding: 1.25rem;
+    background-color: var(--primary-light);
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.08);
 }
 
 .subheading {
-    color: gray;
-    font-size: small;
-    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
 }
 
 .humidity,
 .wind-speed,
 .uv,
 .range {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 650;
+    color: var(--text);
 }
+
+/* --------------------------------
+   9. Footer
+-------------------------------- */
 
 footer {
     text-align: center;
-    padding: 20px;
-    margin-top: 30px;
-    color: #718096;
-    font-size: 14px;
-    border-top: 1px solid #e7edf5;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+/* --------------------------------
+   10. Responsive design
+-------------------------------- */
+
+@media (max-width: 768px) {
+    .other-var {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .city-card {
+        padding: 1.5rem;
+    }
+
+    .city-name {
+        font-size: 2rem;
+    }
+
+    .temp {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 1.25rem;
+    }
+
+    nav h1 {
+        font-size: 1.25rem;
+    }
+
+    main {
+        padding: 0.5rem 1rem;
+    }
+
+    .search-card {
+        gap: 0.25rem;
+    }
+
+    .search-btn {
+        padding: 0.7rem 1rem;
+    }
+
+    .city-card {
+        padding: 1.25rem;
+    }
+
+    .city-name {
+        font-size: 1.75rem;
+    }
+
+    .overview {
+        gap: 1rem;
+    }
+
+    .temp {
+        font-size: 3rem;
+    }
+
+    .icon {
+        font-size: 2.5rem;
+    }
+
+    .other-var {
+        gap: 0.75rem;
+    }
+
+    .info-card {
+        padding: 1rem;
+    }
+
+    .humidity,
+    .wind-speed,
+    .uv,
+    .range {
+        font-size: 1.15rem;
+    }
 }
