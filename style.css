@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+nav {
+    margin: 2rem;
+}
+
+.card {
+    padding: 0.75rem 0.75rem;
+    margin: 2rem;
+    border: 0.5px solid lightblue;
+    border-radius: 12px;
+    box-shadow: 2px 2px 4px lightblue;
+}
+
+.search-card {
+    display: flex;
+    gap: 1rem;
+}
+
+.search-bar {
+    flex: 1;
+    min-width: 0;
+    font-size: large;
+    border: none;
+    outline: none;
+}
+
+.search-btn {
+    padding: 0.5rem 1rem;
+    background-color: lightblue;
+    border: none;
+    border-radius: 5px;
+    color: rgb(0, 0, 0);
+    transition: 0.2s;
+}
+
+.search-btn:hover {
+    opacity: 0.75;
+}
+
+.search-btn:active {
+    opacity: 0.85;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* City card */
+
+.city-card {
+    padding: 2rem;
+}
+
+.city-details {
+    margin: 0 0 2rem 0;
+}
+
+.city-name,
+.icon {
+    font-size: 3rem;
+}
+
+.date-time,
+.brief {
+    color: gray;
+    font-size: 1rem;
+}
+
+.overview {
+    display: flex;
+    gap: 2rem;
+}
+
+.temp {
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+/* other var */
+
+.other-var {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.info-card {
+    border-radius: 0.5rem;
+    background-color: rgb(222, 222, 222);
+    flex-grow: 1;
+    padding: 1rem;
+}
+
+.subheading {
+    color: gray;
+    font-size: small;
+    margin-bottom: 0.5rem;
+}
+
+.humidity,
+.wind-speed,
+.uv,
+.range {
+    font-size: 1.5rem;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    color: #718096;
+    font-size: 14px;
+    border-top: 1px solid #e7edf5;
+}

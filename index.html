@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>GDG Weather App</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <nav>
+            <h1>GDG Weather App</h1>
+        </nav>
+
+        <main>
+            <div class="search-card card">
+                <input
+                    type="text"
+                    class="search-bar"
+                    placeholder="Search a city..."
+                />
+                <button class="search-btn">Search</button>
+            </div>
+
+            <div class="city-card card">
+                <div class="city-details">
+                    <h3 class="city-name">City</h3>
+                    <p class="date-time">Current time and date</p>
+                    <p class="brief">Current Weather</p>
+                </div>
+
+                <div class="overview">
+                    <p class="icon">--</p>
+                    <p class="temp">25 °C</p>
+                </div>
+
+                <div class="other-var">
+                    <div class="info-card">
+                        <p class="subheading">Humidity</p>
+                        <p class="humidity">-- %</p>
+                    </div>
+                    <div class="info-card">
+                        <p class="subheading">Wind Speed</p>
+                        <p class="wind-speed">-- km/h</p>
+                    </div>
+                    <div class="info-card">
+                        <p class="subheading">UV</p>
+                        <p class="uv">--</p>
+                    </div>
+                    <div class="info-card">
+                        <p class="subheading">Today's Range</p>
+                        <p class="range">--° / -- ° C</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <small>&copy; GDG MVJCE Weather API Workshop</small>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>
